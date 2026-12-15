@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /loans/{loanId} {
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'aktif'
+        && request.resource.data.studentId is string
+        && request.resource.data.studentId.size() >= 5
+        && request.resource.data.studentId.size() <= 15;
+
+      allow read: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+
+      allow update: if request.auth != null
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status in ['aktif', 'dikembalikan']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+
+      allow delete: if false;
+    }
+  }
+}
