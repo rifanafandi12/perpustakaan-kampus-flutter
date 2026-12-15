@@ -2,6 +2,12 @@
 
 Proyek individu untuk **Tugas Pemantapan 3** mata kuliah **Pemrograman Berbasis Platform (IF520)**. Ruang Baca adalah prototipe aplikasi perpustakaan kampus berbasis Flutter yang menyediakan katalog buku, detail koleksi, formulir peminjaman, daftar pinjaman dan favorit, serta central store dengan `InheritedWidget`.
 
+## Identitas mahasiswa
+
+- **Nama:** M RIFAN AFANDI
+- **NIM:** 240121047
+- **Kelas:** 5-TIF-B2-02
+
 ## Menjalankan aplikasi
 
 Target web sudah disiapkan. Di komputer Windows yang memiliki Chrome:
